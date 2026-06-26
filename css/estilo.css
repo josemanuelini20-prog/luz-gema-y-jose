@@ -1,0 +1,349 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+
+background:#eef5ff;
+
+}
+
+/* Bienvenida */
+
+#bienvenida{
+
+height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+background:linear-gradient(135deg,#004aad,#3f8cff);
+
+}
+
+.caja{
+
+background:white;
+
+padding:40px;
+
+border-radius:20px;
+
+text-align:center;
+
+box-shadow:0px 0px 20px rgba(0,0,0,.3);
+
+width:420px;
+
+}
+
+.logo{
+
+font-size:80px;
+
+color:#004aad;
+
+margin-bottom:20px;
+
+}
+
+.caja h1{
+
+color:#004aad;
+
+}
+
+.caja h2{
+
+margin:10px;
+
+}
+
+.caja p{
+
+margin:20px;
+
+}
+
+button{
+
+padding:12px 20px;
+
+border:none;
+
+border-radius:10px;
+
+background:#004aad;
+
+color:white;
+
+cursor:pointer;
+
+font-size:16px;
+
+margin:5px;
+
+transition:.3s;
+
+}
+
+button:hover{
+
+background:#002f6c;
+
+}
+
+/* Principal */
+
+#principal{
+
+display:none;
+
+}
+
+header{
+
+background:#004aad;
+
+color:white;
+
+padding:20px;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+}
+
+nav{
+
+display:none;
+
+background:#dfeeff;
+
+padding:20px;
+
+}
+
+#colegio,#formularios{
+
+display:none;
+
+margin-left:20px;
+
+}
+
+main{
+
+padding:30px;
+
+}
+
+.tarjeta{
+
+background:white;
+
+padding:25px;
+
+border-radius:15px;
+
+box-shadow:0px 0px 15px rgba(0,0,0,.2);
+
+}
+function entrar(){
+
+    document.getElementById("bienvenida").style.display="none";
+    
+    document.getElementById("principal").style.display="block";
+    
+    }
+    
+    document.getElementById("menu").onclick=function(){
+    
+    let menu=document.getElementById("opciones");
+    
+    if(menu.style.display=="block"){
+    
+    menu.style.display="none";
+    
+    }else{
+    
+    menu.style.display="block";
+    
+    }
+    
+    }
+    
+    function submenuColegio(){
+    
+    let x=document.getElementById("colegio");
+    
+    if(x.style.display=="block"){
+    
+    x.style.display="none";
+    
+    }else{
+    
+    x.style.display="block";
+    
+    }
+    
+    }
+    
+    function submenuFormulario(){
+    
+    let x=document.getElementById("formularios");
+    
+    if(x.style.display=="block"){
+    
+    x.style.display="none";
+    
+    }else{
+    
+    x.style.display="block";
+    
+    }
+    
+    }
+    
+    function contenido(opcion){
+    
+    let c=document.getElementById("contenido");
+    
+    if(opcion=="mision"){
+    
+    c.innerHTML=`
+    
+    <div class="tarjeta">
+    
+    <h2>📚 Misión</h2>
+    
+    <p>
+    
+    Brindar una educación integral basada en valores cristianos, promoviendo el desarrollo académico, humano y social de nuestros estudiantes.
+    
+    </p>
+    
+    </div>
+    
+    `;
+    
+    }
+    
+    if(opcion=="vision"){
+    
+    c.innerHTML=`
+    
+    <div class="tarjeta">
+    
+    <h2>🌟 Visión</h2>
+    
+    <p>
+    
+    Ser una institución educativa líder, reconocida por la calidad de su enseñanza, la innovación y la formación de ciudadanos responsables.
+    
+    </p>
+    
+    </div>
+    
+    `;
+    
+    }
+    
+    if(opcion=="actividades"){
+    
+    c.innerHTML=`
+    
+    <div class="tarjeta">
+    
+    <h2>🎯 Actividades</h2>
+    
+    <ul>
+    
+    <li>⚽ Campeonatos deportivos</li>
+    
+    <li>📖 Feria del libro</li>
+    
+    <li>🧪 Feria científica</li>
+    
+    <li>🎭 Actos culturales</li>
+    
+    <li>🎓 Olimpiadas académicas</li>
+    
+    </ul>
+    
+    </div>
+    
+    `;
+    
+    }
+    
+    if(opcion=="panel"){
+    
+    c.innerHTML=`
+    
+    <div class="tarjeta">
+    
+    <h2>📢 Panel Informativo</h2>
+    
+    <p>
+    
+    ✔ Inscripciones abiertas.<br><br>
+    
+    ✔ Reunión de padres de familia.<br><br>
+    
+    ✔ Próximos eventos escolares.<br><br>
+    
+    ✔ Avisos importantes de la dirección.
+    
+    </p>
+    
+    </div>
+    
+    `;
+    
+    }
+    
+    if(opcion=="consulta"){
+    
+    c.innerHTML=`
+    
+    <div class="tarjeta">
+    
+    <h2>👨‍🏫 Consulta Profesor</h2>
+    
+    <form>
+    
+    <label>Nombre del estudiante</label><br>
+    
+    <input type="text" style="width:100%;padding:10px;"><br><br>
+    
+    <label>Profesor</label><br>
+    
+    <input type="text" style="width:100%;padding:10px;"><br><br>
+    
+    <label>Consulta</label><br>
+    
+    <textarea rows="6" style="width:100%;padding:10px;"></textarea>
+    
+    <br><br>
+    
+    <button>Enviar Consulta</button>
+    
+    </form>
+    
+    </div>
+    
+    `;
+    
+    }
+    
+    }

@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unidad Educativa La Primera Fe y Alegría</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+        }
+
+        :root {
+            --verde-plomo: #4A6556;
+            --azul: #2B547E;
+            --blanco: #FFFFFF;
+            --gris-claro: #F8FAFC;
+            --gris-medio: #E2E8F0;
+            --texto: #1E293B;
+            --sombra: 0 4px 12px rgba(0,0,0,0.1);
+            --transicion: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--gris-claro);
+            color: var(--texto);
+            line-height: 1.7;
+        }
+
+        /* -------------------------- PANTALLA DE BIENVENIDA -------------------------- */
+        #bienvenida {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, var(--verde-plomo) 0%, var(--azul) 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            animation: entrada 0.8s ease;
+        }
+
+        @keyframes entrada {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #bienvenida h1 {
+            font-size: 2.6rem;
+            margin-bottom: 1.2rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        #bienvenida p {
+            font-size: 1.25rem;
+            max-width: 700px;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+        }
+
+        .boton-ingresar {
+            padding: 1rem 2.5rem;
+            background: var(--blanco);
+            color: var(--verde-plomo);
+            border: none;
+            border-radius: 50px;
+            font-size: 1.15rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: var(--sombra);
+            transition: var(--transicion);
+        }
+
+        .boton-ingresar:hover {
+            transform: scale(1.05);
+            background: #f0f0f0;
+        }
+
+        .oculto { display: none !important; }
+
+        /* -------------------------- ENCABEZADO Y MENÚ -------------------------- */
+        header {
+            background: linear-gradient(90deg, var(--verde-plomo) 0%, var(--azul) 100%);
+            color: white;
+            padding: 1.5rem 5%;
+            text-align: center;
+            box-shadow: var(--sombra);
+        }
+
+        header h1 { font-size: 1.8rem; margin-bottom: 0.3rem; }
+        header p { opacity: 0.9; font-style: italic; }
+
+        nav {
+            background: var(--azul);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .menu-principal {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .menu-principal > li {
+            position: relative;
+        }
+
+        .menu-principal a {
+            display: block;
+            padding: 1.1rem 1.6rem;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transicion);
+            cursor: pointer;
+        }
+
+        .menu-principal a:hover {
+            background: rgba(255,255,255,0.15);
+            padding-left: 1.8rem;
+        }
+
+        /* Submenús */
+        .submenu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--verde-plomo);
+            width: 220px;
+            list-style: none;
+            display: none;
+            box-shadow: var(--sombra);
+            border-radius: 0 0 6px 6px;
+            overflow: hidden;
+            z-index: 1000;
+        }
+
+        .menu-principal li:hover > .submenu {
+            display: block;
+            animation: aparecer 0.2s ease;
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* -------------------------- CONTENIDO PRINCIPAL -------------------------- */
+        main {
+            padding: 2.5rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section {
+            display: none;
+            padding: 2rem;
+            background: var(--blanco);
+            border-radius: 12px;
+            box-shadow: var(--sombra);
+            margin-bottom: 2.5rem;
+            animation: aparecer 0.4s ease;
+        }
+
+        section.mostrar { display: block; }
+
+        h2 {
+            color: var(--azul);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 3px solid var(--verde-plomo);
+        }
+
+        h3 {
+            color: var(--verde-plomo);
+            font-size: 1.4rem;
+            margin: 1.8rem 0 1rem;
+        }
+
+        /* -------------------------- IMÁGENES E INFORMACIÓN -------------------------- */
+        .contenido-nivel {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+            align-items: center;
+            margin: 1.5rem 0;
+            padding: 1.5rem;
+            background: var(--gris-claro);
+            border-radius: 8px;
+        }
+
+        .contenido-nivel img {
+            width: 100%;
+            max-width: 280px;
+            border-radius: 8px;
+            box-shadow: var(--sombra);
+        }
+
+        /* -------------------------- DESPLEGABLE ACTIVIDADES -------------------------- */
+        .selector-actividad {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+            border: 2px solid var(--gris-medio);
+            border-radius: 8px;
+            margin: 1rem 0 2rem;
+            background: var(--blanco);
+            cursor: pointer;
+            transition: var(--transicion);
+        }
+
+        .selector-actividad:focus {
+            border-color: var(--azul);
+            outline: none;
+        }
+
+        .actividad-info {
+            display: none;
+            padding: 1.5rem;
+            background: var(--gris-claro);
+            border-radius: 8px;
+            border-left: 4px solid var(--azul);
+        }
+
+        .actividad-info.activa { display: block; }
+
+        /* -------------------------- FORMULARIOS CON DESPLEGABLE -------------------------- */
+        .selector-nivel {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+            border: 2px solid var(--gris-medio);
+            border-radius: 8px;
+            margin: 1rem 0 2rem;
+            background: var(--blanco);
+            cursor: pointer;
+            transition: var(--transicion);
+        }
+
+        .selector-nivel:focus {
+            border-color: var(--azul);
+            outline: none;
+        }
+
+        .formulario-nivel {
+            display: none;
+            padding: 1.5rem;
+            background: var(--gris-claro);
+            border-radius: 8px;
+            border-left: 4px solid var(--verde-plomo);
+            margin-bottom: 1.5rem;
+        }
+
+        .formulario-nivel.activo { display: block; }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        input, textarea {
+            padding: 0.9rem;
+            border: 1px solid var(--gris-medio);
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        button[type="submit"] {
+            padding: 1rem;
+            background: linear-gradient(90deg, var(--verde-plomo), var(--azul));
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transicion);
+        }
+
+        button[type="submit"]:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        /* -------------------------- PIE DE PÁGINA -------------------------- */
+        footer {
+            background: var(--azul);
+            color: white;
+            text-align: center;
+            padding: 1.8rem 5%;
+            margin-top: 2rem;
+        }
+
+        /* -------------------------- RESPONSIVO -------------------------- */
+        @media (max-width: 768px) {
+            .menu-principal { flex-direction: column; }
+            .submenu { position: static; width: 100%; }
+            .contenido-nivel { grid-template-columns: 1fr; text-align: center; }
+            #bienvenida h1 { font-size: 1.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PANTALLA DE BIENVENIDA -->
+    <div id="bienvenida">
+        <h1>Unidad Educativa La Primera Fe y Alegría</h1>
+        <p>Formamos líderes con valores, conocimiento y visión de futuro</p>
+        <P>Te damos la bienvenidad los estudiantes:</P>
+             <P>JOSÉ MANUEL MAMANI HUANCA, LUZ MARIANA COPA MAYDANA Y GEMA PEYTON SALINAS ACERO.</P>
+             <tr>
+               <th><img src="img/logo.jpg"alt="logo" width="200" height="200"></th>
+               </tr>
+
+        <button class="boton-ingresar" onclick="entrarPagina()">Conocer más</button>
+
+    </div>
+
+    <!-- PÁGINA PRINCIPAL -->
+    <div id="pagina-principal" class="oculto">
+        <header>
+            <h1>La Primera Fe y Alegría</h1>
+            <p>Educación integral y Bachillerato Técnico Humanístico (BTH)</p>
+        </header>
+
+        <nav>
+            <ul class="menu-principal">
+                <li><a onclick="mostrarSeccion('inicio')">Inicio</a></li>
+                <li>
+                    <a href="#">Nuestro Colegio ▾</a>
+                    <ul class="submenu">
+                        <li><a onclick="mostrarSeccion('mision')">Misión</a></li>
+                        <li><a onclick="mostrarSeccion('vision')">Visión</a></li>
+                    </ul>
+                </li>
+                <li><a onclick="mostrarSeccion('actividades')">Actividades</a></li>
+                <li><a onclick="mostrarSeccion('panel')">Panel Informativo</a></li>
+                <li><a onclick="mostrarSeccion('formularios')">Formularios</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <!-- SECCIÓN INICIO -->
+            <section id="inicio" class="mostrar">
+                <h2>Bienvenidos a nuestra Unidad Educativa "La Primera" Fe y Alegría
+                </h2>
+                <div class="contenido-nivel">
+                    <tr>
+               <th><img src="img/cole.jpg"alt="cole" width="200" height="200"></th>
+               </tr>
+                    <div>
+                        <p>Somos la <strong>Unidad Educativa La Primera Fe y Alegría</strong>, una institución comprometida con brindar educación de calidad desde el nivel inicial hasta la formación técnica profesional.</p>
+                        <p>Contamos con el <strong>Bachillerato Técnico Humanístico (BTH)</strong>, ofreciendo las especialidades de <strong>Gastronomía</strong> y <strong>Sistemas Informáticos</strong>, preparando a nuestros estudiantes para el mundo laboral y estudios superiores.</p>
+                        <p>En este sitio encontrarás toda la información que necesitas: nuestra identidad institucional, actividades, avisos oficiales y un sistema de consultas ágil para cada nivel educativo.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MISIÓN -->
+            <section id="mision">
+                <h2>Misión</h2>
+                <p>La misión de una unidad educativa es brindar una formación integral que abarque tanto el desarrollo académico como el humano, fomentando valores de respeto, solidaridad, responsabilidad y compromiso social. La institución busca ofrecer una educación de calidad que permita a los estudiantes adquirir conocimientos, habilidades y competencias necesarias para enfrentar los desafíos del mundo actual. Al mismo tiempo, se promueve la participación activa de las familias y la comunidad, creando un entorno educativo inclusivo y colaborativo. La misión se centra en formar ciudadanos críticos, creativos y conscientes de su papel en la sociedad, capaces de aportar soluciones y contribuir al bienestar colectivo, siempre guiados por principios éticos y humanos.</p>
+          <tr>
+               <img src="img/mision.jpeg" alt="MISIÓN" class="imagen-centrada"></th>
+               </tr>
+            </section>
+
+            <!-- VISIÓN -->
+            <section id="vision">
+                <h2>Visión</h2>
+                <p>La visión de una unidad educativa es convertirse en un referente de excelencia académica y humana, reconocida por su compromiso con la formación de estudiantes íntegros y responsables. La institución aspira a ser un espacio donde se cultive el conocimiento, la innovación y la creatividad, preparando a los alumnos para ser líderes en sus comunidades y agentes de cambio positivo en la sociedad. Se proyecta hacia el futuro como una escuela que inspira confianza y orgullo, que promueve la equidad, la inclusión y el respeto por la diversidad cultural y social. La visión busca consolidar una comunidad educativa que, guiada por la fe, la alegría y la excelencia, forme generaciones capaces de enfrentar los retos globales con responsabilidad, sensibilidad y compromiso hacia el desarrollo sostenible y el bienestar común.</p>
+        <tr>
+               <img src="img/vision.jpeg" alt="VISIÓN" class="imagen-centrada"></th>
+               </tr>
+               <tr>
+               <img src="img/vison.jpeg" alt="VISIÓN" class="imagen-centrada"></th>
+               </tr>
+            </section>
+
+            <!-- ACTIVIDADES CON DESPLEGABLE -->
+            <section id="actividades">
+                <h2>Actividades Institucionales</h2>
+                <p>Selecciona una actividad para ver más detalles:</p>
+
+                <select class="selector-actividad" id="elegirActividad" onchange="cambiarActividad()">
+                    <option value="">-- Elige una actividad --</option>
+                    <option value="culturales">CARNAVALES</option>
+                    <option value="deportivas">DÍA DEL NIÑO</option>
+                    <option value="comunitarias">CAMPEONATO DEPORTIVO</option>
+                    <option value="tecnicas">DIA DEL PADRE</option>
+                    <option value="padres">ANIVERSARIO FE Y ALEGRÍA</option>
+                </select>
+
+                <div class="actividad-info" id="act-culturales">
+                    <h3>🎭 CARNAVALES</h3>
+                    <p>La celebración de carnavales en la unidad educativa es un espacio de integración cultural y recreativa. Los estudiantes, junto a sus docentes, preparan disfraces, comparsas y bailes típicos que llenan de color y alegría el colegio. Esta actividad no solo fomenta la creatividad y la expresión artística, sino que también fortalece la identidad cultural y el sentido de pertenencia a la comunidad educativa.</p>
+                    <p><strong>Objetivo:</strong> Fomentar la identidad cultural y la expresión creativa.</p>
+                  <tr>
+               <img src="img/fondo carnaval.avif" alt="fondo carnaval" class="imagen-centrada"></th>
+               </tr>
+                </div>
+
+                <div class="actividad-info" id="act-deportivas">
+                    <h3>⚽ DIA DEL NIÑO</h3>
+                    <p>El Día del Niño se celebra con dinámicas, juegos y presentaciones artísticas organizadas por los estudiantes y profesores. Es una jornada dedicada a resaltar la importancia de la niñez, promoviendo valores como el respeto, la solidaridad y la felicidad. Además, se busca que los niños disfruten de un ambiente festivo que refuerce su autoestima y su derecho a crecer en un entorno lleno de alegría y aprendizaje.</p>
+                    <p><strong>Objetivo:</strong> Promover la salud, el trabajo en equipo y la disciplina.</p>
+                 <tr>
+               <img src="img/dia del niño.avif" alt="dia del niño" class="imagen-centrada"></th>
+               </tr>
+                </div>
+
+                <div class="actividad-info" id="act-comunitarias">
+                    <h3>⚽ Campeonato deportivo</h3>
+                    <p>El campeonato deportivo de futsal es una de las actividades más esperadas por los estudiantes. A través de la competencia, se promueve el trabajo en equipo, la disciplina, el respeto y la sana convivencia. Los partidos generan entusiasmo y unión entre los cursos, fortaleciendo el espíritu competitivo y deportivo de la comunidad educativa. Además, esta actividad contribuye al desarrollo físico y emocional de los estudiantes.</p>
+                    <p><strong>Objetivo:</strong> Desarrollar el compromiso social y valores de solidaridad.</p>
+                 <tr>
+               <img src="img/campeonato.jpg" alt="campeonato" class="imagen-centrada"></th>
+               </tr>
+                </div>
+
+                <div class="actividad-info" id="act-tecnicas">
+                    <h3>⚽Dia del Padre</h3>
+                    <p>Esta actividad tiene como objetivo reconocer y agradecer la labor de los padres en la formación de sus hijos. Se realizan actos culturales, presentaciones musicales y mensajes de agradecimiento preparados por los estudiantes. El evento fortalece el vínculo entre la familia y la escuela, creando un espacio de convivencia donde se valora el esfuerzo y el cariño de los padres hacia sus hijos.</p>
+                    <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                        <li><strong>Gastronomía:</strong> Elaboración de platos, repostería, atención al cliente y gestión de servicios.</li>
+                        <li><strong>Sistemas Informáticos:</strong> Mantenimiento de equipos, programación, redes y soporte técnico.</li>
+                    </ul>
+                    <p><strong>Objetivo:</strong> Aplicar conocimientos en situaciones reales del mundo laboral.</p>
+                <tr>
+               <img src="img/dia del padre.jpg" alt="dia del padre" class="imagen-centrada"></th>
+               </tr>
+                </div>
+
+                <div class="actividad-info" id="act-padres">
+                    <h3>Aniversario de Fe y Alegria</h3>
+                    <p>El aniversario de Fe y Alegría es un momento de reflexión y celebración institucional. Se llevan a cabo actos cívicos, actividades culturales y presentaciones artísticas que recuerdan la misión y visión de la organización. Es una oportunidad para reafirmar el compromiso educativo y social, destacando la importancia de formar estudiantes íntegros y solidarios, inspirados en la fe y la alegría.</p>
+                    <p><strong>Objetivo:</strong> Fortalecer la alianza entre la familia y la escuela.</p>
+                 <tr>
+               <img src="img/fe y alegria.png" alt="fe y alegria" class="imagen-centrada"></th>
+               </tr>
+                </div>
+            </section>
+
+            <!-- PANEL INFORMATIVO -->
+            <section id="panel">
+                <h2>Panel Informativo</h2>
+                <div style="background: var(--gris-claro); padding: 1.2rem; border-radius: 8px; border-left: 4px solid var(--azul);">
+                    <strong>📢 Avisos importantes:</strong>
+                    <ul style="margin-left: 1.5rem; margin-top: 0.8rem;">
+                        <li>Nuevos horarios de entrada</li>
+                          <tr>
+               <img src="img/comunicado de nuevos horarios.jpeg" alt="Vhorarios" width="500" height="500"></th>
+               </tr>
+                        <li>Comunicado de vacunacion contra la influencia</li>
+                        <tr>
+               <img src="img/vacunas comunicado.jpeg" alt="vacunas" width="500" height="500"></th>
+                        </tr>
+                        <li>Entrevistas semanales</li>
+                        <tr>
+               <img src="img/entrevistas semanales.jpeg" alt="entrevistas" width="500" height="500"></th>
+                        </tr>
+                         <li>horarios</li>
+                         <tr>
+               <img src="img/horario 1 (1).jpeg" alt="horario 1" width="500" height="500"></th>
+                        </tr>
+                         <tr>
+               <img src="img/horario 2.jpeg" alt="horario 2" width="500" height="500"></th>
+                        </tr>
+                         <tr>
+               <img src="img/horario 3.jpeg" alt="horario 3" width="500" height="500"></th>
+                        </tr>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- FORMULARIOS CON DESPLEGABLE Y CAMPOS SOLICITADOS -->
+            <section id="formularios">
+                <h2>Consultas por Nivel Educativo</h2>
+                <p>Selecciona el nivel para ver información y realizar tu consulta:</p>
+
+                <select class="selector-nivel" id="elegirNivel" onchange="cambiarNivel()">
+                    <option value="">-- Elige un nivel o especialidad --</option>
+                    <option value="inicial">Nivel Inicial</option>
+                    <option value="primaria">Nivel Primaria</option>
+                    <option value="secundaria">Nivel Secundaria</option>
+                    <option value="gastronomia">BTH - Gastronomía</option>
+                    <option value="sistemas">BTH - Sistemas Informáticos</option>
+                </select>
+
+                <!-- Inicial -->
+                <div class="formulario-nivel" id="nivel-inicial">
+                    <h3>📚 Nivel Inicial</h3>
+                    <div class="contenido-nivel">
+                        <img src="https://cdn-icons-png.flaticon.com/512/1025/1025612.png" alt="Nivel Inicial">
+                        <div>
+                            <p>Espacio dedicado al desarrollo integral de los niños y niñas, fomentando su creatividad, socialización y primeros aprendizajes.</p>
+                            <p><strong>Grados:</strong> Pre-kínder, Kínder y Preparatoria</p>
+                        </div>
+                    </div>
+                    <h4>Formulario de Consulta</h4>
+                    <form>
+                        <label>Nombre completo del estudiante:</label>
+                        <input type="text" required>
+
+                        <label>Nombre completo del tutor:</label>
+                        <input type="text" required>
+
+                        <label>Correo electrónico:</label>
+                        <input type="email" placeholder="ejemplo@correo.com" required>
+
+                        <label>Consulta:</label>
+                        <textarea rows="4" placeholder="Escribe aquí tu duda o solicitud..." required></textarea>
+
+                        <button type="submit">Enviar Consulta</button>
+                    </form>
+                </div>
+
+                <!-- Primaria -->
+                <div class="formulario-nivel" id="nivel-primaria">
+                    <h3>🏫 Nivel Primaria</h3>
+                    <div class="contenido-nivel">
+                        <img src="https://cdn-icons-png.flaticon.com/512/2436/2436636.png" alt="Nivel Primaria">
+                        <div>
+                            <p>Formación académica sólida, desarrollo de hábitos de estudio y valores que acompañan al estudiante durante toda su trayectoria.</p>
+                            <p><strong>Grados:</strong> 1° a 6° de Primaria</p>
+                        </div>
+                    </div>
+                    <h4>Formulario de Consulta</h4>
+                    <form>
+                        <label>Nombre completo del estudiante:</label>
+                        <input type="text" required>
+
+                        <label>Nombre completo del tutor:</label>
+                        <input type="text" required>
+
+                        <label>Correo electrónico:</label>
+                        <input type="email" placeholder="ejemplo@correo.com" required>
+
+                        <label>Consulta:</label>
+                        <textarea rows="4" placeholder="Escribe aquí tu duda o solicitud..." required></textarea>
+
+                        <button type="submit">Enviar Consulta</button>
+                    </form>
+                </div>
+
+                <!-- Secundaria -->
+                <div class="formulario-nivel" id="nivel-secundaria">
+                    <h3>🎓 Nivel Secundaria</h3>
+                    <div class="contenido-nivel">
+                        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Nivel Secundaria">
+                        <div>
+                            <p>Preparación académica integral para continuar estudios superiores y desarrollar el pensamiento crítico y autónomo.</p>
+                            <p><strong>Cursos:</strong> 1° a 5° de Secundaria</p>
+                        </div>
+                    </div>
+                    <h4>Formulario de Consulta</h4>
+                    <form>
+                        <label>Nombre completo del estudiante:</label>
+                        <input type="text" required>
+
+                        <label>Nombre completo del tutor:</label>
+                        <input type="text" required>
+
+                        <label>Correo electrónico:</label>
+                        <input type="email" placeholder="ejemplo@correo.com" required>
+
+                        <label>Consulta:</label>
+                        <textarea rows="4" placeholder="Escribe aquí tu duda o solicitud..." required></textarea>
+
+                        <button type="submit">Enviar Consulta</button>
+                    </form>
+                </div>
+
+                <!-- Gastronomía BTH -->
+                <div class="formulario-nivel" id="nivel-gastronomia">
+                    <h3>🍳 BTH - Especialidad en Gastronomía</h3>
+                    <div class="contenido-nivel">
+                        <img src="https://cdn-icons-png.flaticon.com/512/1869/1869411.png" alt="Gastronomía">
+                        <div>
+                            <p>Formación técnica profesional dentro del Bachillerato Técnico Humanístico. Aprendizaje en cocina, repostería, gestión de alimentos y bebidas, con énfasis en la gastronomía boliviana e internacional.</p>
+                            <p><strong>Duración:</strong> 2 años de formación teórica y práctica</p>
+                        </div>
+                    </div>
+                    <h4>Formulario de Consulta</h4>
+                    <form>
+                        <label>Nombre completo del estudiante:</label>
+                        <input type="text" required>
+
+                        <label>Nombre completo del tutor:</label>
+                        <input type="text" required>
+
+                        <label>Correo electrónico:</label>
+                        <input type="email" placeholder="ejemplo@correo.com" required>
+
+                        <label>Consulta:</label>
+                        <textarea rows="4" placeholder="Escribe aquí tu duda o solicitud..." required></textarea>
+
+                        <button type="submit">Enviar Consulta</button>
+                    </form>
+                </div>
+
+                <!-- Sistemas BTH -->
+                <div class="formulario-nivel" id="nivel-sistemas">
+                    <h3>💻 BTH - Especialidad en Sistemas Informáticos</h3>
+                    <div class="contenido-nivel">
+                        <img src="https://cdn-icons-png.flaticon.com/512/1055/1055687.png" alt="Sistemas Informáticos">
+                        <div>
+                            <p>Formación técnica dentro del Bachillerato Técnico Humanístico. Conocimientos en programación, mantenimiento de equipos, redes informáticas, bases de datos y soporte técnico.</p>
+                            <p><strong>Duración:</strong> 2 años, con prácticas en empresas del sector tecnológico</p>
+                        </div>
+                    </div>
+                    <h4>Formulario de Consulta</h4>
+                    <form>
+                        <label>Nombre completo del estudiante:</label>
+                        <input type="text" required>
+
+                        <label>Nombre completo del tutor:</label>
+                        <input type="text" required>
+
+                        <label>Correo electrónico:</label>
+                        <input type="email" placeholder="ejemplo@correo.com" required>
+
+                        <label>Consulta:</label>
+                        <textarea rows="4" placeholder="Escribe aquí tu duda o solicitud..." required></textarea>
+
+                        <button type="submit">Enviar Consulta</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Unidad Educativa La Primera FE y Alegría | La Paz, Bolivia</p>
+            <p>© 2026 - Todos los derechos reservados</p>
+        </footer>
+    </div>
+
+    <script>
+        function entrarPagina() {
+            document.getElementById('bienvenida').classList.add('oculto');
+            document.getElementById('pagina-principal').classList.remove('oculto');
+        }
+
+        function mostrarSeccion(idSeccion) {
+            const secciones = document.querySelectorAll('main section');
+            secciones.forEach(sec => sec.classList.remove('mostrar'));
+            document.getElementById(idSeccion).classList.add('mostrar');
+        }
+
+        function cambiarActividad() {
+            const valor = document.getElementById('elegirActividad').value;
+            const todas = document.querySelectorAll('.actividad-info');
+            todas.forEach(div => div.classList.remove('activa'));
+            if (valor) document.getElementById('act-' + valor).classList.add('activa');
+        }
+
+        function cambiarNivel() {
+            const valor = document.getElementById('elegirNivel').value;
+            const todos = document.querySelectorAll('.formulario-nivel');
+            todos.forEach(div => div.classList.remove('activo'));
+            if (valor) document.getElementById('nivel-' + valor).classList.add('activo');
+        }
+    </script>
+
+</body>
+</html>
